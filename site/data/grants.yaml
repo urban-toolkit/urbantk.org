@@ -1,7 +1,7 @@
 # Funded projects, listed on the home page between News & Updates and Projects, in this order (newest first).
 # name: short name, shown bold and linked to url; without it the title is the bold part.
 # award: an NSF award number, linked to its NSF award page. start and end: years.
-# total: UIC's award in US dollars; share: Fabio Miranda's share of it (both as on fmiranda.me).
+# total: UIC's award in US dollars; share: Fabio Miranda's share of it (fmiranda.me's grants list, then the CV there).
 - name: PRESAGE
   title: Prescient Response in Emergency Situations with SI-supported Group Engagement
   funder: NSF
@@ -12,10 +12,12 @@
   share: 787000
   url: https://sagecommons.evl.uic.edu/presage/
 - name: VIVES
-  title: Visualizing Infrastructure for Vigorous Environmental Science in Chicago Public Schools
+  title: Visualizing Infrastructures for Vigorous Environmental Science in Chicago Public Schools
   funder: Spencer Foundation
   start: 2026
   end: 2029
+  total: 374298
+  share: 93575
   url: https://www.evl.uic.edu/projects/vives-miranda/
 - name: OSCUR
   title: Cyberinfrastructure to Catalyze and Sustain the Urban Computing Community
@@ -47,6 +49,7 @@
 - name: PRESUR
   title: Planning a Resilient and Equitable State Using Real-time Data
   funder: Discovery Partners Institute (DPI)
+  total: 125000
   share: 32000
 - title: Impact Measurement for At-Grade Crossings Analysis and Prioritization
   funder: IDOT

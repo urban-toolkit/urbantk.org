@@ -11,8 +11,12 @@ export interface Grant {
   award: string | null
   awardUrl: string | null
   years: string | null
+  total: string | null
+  share: string | null
   url: string | null
 }
+
+const dollars = (amount: number | undefined) => (amount === undefined ? null : `$${amount.toLocaleString('en-US')}`)
 
 // The funded projects of site/data/grants.yaml, in file order, ready for the home page.
 export function loadGrants(file = path.join(DATA_DIR, 'grants.yaml')): Grant[] {
@@ -25,6 +29,8 @@ export function loadGrants(file = path.join(DATA_DIR, 'grants.yaml')): Grant[] {
     award: g.award ?? null,
     awardUrl: g.award ? `https://www.nsf.gov/awardsearch/showAward?AWD_ID=${g.award}` : null,
     years: g.start === undefined ? null : g.end && g.end !== g.start ? `${g.start} to ${g.end}` : String(g.start),
+    total: dollars(g.total),
+    share: dollars(g.share),
     url: g.url ?? null,
   }))
 }

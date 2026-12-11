@@ -143,10 +143,13 @@ export const grantsSchema = z.array(
       award: z.string().regex(/^\d+$/, 'expected an NSF award number').optional(),
       start: year.optional(),
       end: year.optional(),
+      total: z.number().int().positive().optional(),
+      share: z.number().int().positive().optional(),
       url: z.string().url().optional(),
     })
     .strict()
-    .refine((g) => !g.end || (g.start !== undefined && g.start <= g.end), 'end needs a start no later than it'),
+    .refine((g) => !g.end || (g.start !== undefined && g.start <= g.end), 'end needs a start no later than it')
+    .refine((g) => !g.total || !g.share || g.share <= g.total, 'share is more than total'),
 )
 
 const day = z.coerce.date().transform((d) => d.toISOString().slice(0, 10))

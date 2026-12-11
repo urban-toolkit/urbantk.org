@@ -6,7 +6,7 @@ import { data as grants } from '@data/grants.data'
   <section id="funding" class="utk-section utk-home-grants vp-raw">
     <div class="utk-container">
       <header class="utk-section-header">
-        <h2 class="utk-section-title">Funded Projects</h2>
+        <h2 class="utk-section-title">Selected Funded Projects</h2>
         <div class="utk-section-divider" aria-hidden="true" />
       </header>
       <ul class="utk-grants">

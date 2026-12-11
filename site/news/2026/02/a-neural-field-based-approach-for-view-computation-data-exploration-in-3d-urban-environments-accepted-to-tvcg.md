@@ -1,6 +1,6 @@
 ---
 title: "‘A Neural Field-Based Approach for View Computation & Data Exploration in 3D Urban Environments’ accepted to TVCG!"
-date: 2026-02-07
+date: 2026-02-08
 image: "/media/news/a-neural-field-based-approach-for-view-computation-data-exploration-in-3d-urban-environments-accepted-to-tvcg/Screenshot-2026-02-06-193122.webp"
 excerpt: "In our new paper, “A Neural Field-Based Approach for View Computation & Data Exploration in 3D Urban Environments,” recently accepted"
 ---

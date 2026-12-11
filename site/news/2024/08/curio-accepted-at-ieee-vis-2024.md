@@ -1,6 +1,6 @@
 ---
 title: "Curio accepted at IEEE VIS 2024!"
-date: 2024-08-24
+date: 2024-08-26
 image: "/media/news/curio-accepted-at-ieee-vis-2024/curio_image.webp"
 excerpt: "The “Curio: A Dataflow-Based Framework for Collaborative Urban Visual Analytics” paper was accepted to IEEE VIS 2024. Curio is a"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "OSCUR funded by the National Science Foundation!"
-date: 2024-08-24
+date: 2024-08-25
 image: "/media/news/oscur-funded-by-the-national-science-foundation/logo-resized.webp"
 imageFit: contain
 excerpt: "The Open-Source Cyberinfrastructure for Urban Computing Research (OSCUR) will create a cohesive ecosystem of tools and resources designed to transform"

@@ -145,6 +145,11 @@ async function stars(repo) {
         starsRefusal ??= refused.message
         return null
       }
+      // A token GitHub no longer accepts (expired or revoked): stars read "Not available", as with no token.
+      if (res.status === 401) {
+        starsRefusal ??= `HTTP 401 ${json.message ?? ''}, so the token has expired or was revoked`
+        return { unauthorized: true }
+      }
       if (!res.ok || json.errors) {
         const error = new Error(`HTTP ${res.status}: ${JSON.stringify(json.errors ?? json).slice(0, 300)}`)
         error.permanent = res.status < 500 && res.status !== 429
@@ -152,6 +157,7 @@ async function stars(repo) {
       }
       return json
     })
+    if (body?.unauthorized) return null
     if (!body) return starsRest(repo, token)
     const { stargazerCount, stargazers: page } = body.data.repository
     // Some tokens see the count but an empty list; the REST list is the second chance.

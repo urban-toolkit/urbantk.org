@@ -1,14 +1,15 @@
 # Funded projects, listed on the home page between News & Updates and Projects, in this order (newest first).
 # name: short name, shown bold and linked to url; without it the title is the bold part.
 # award: an NSF award number, linked to its NSF award page. start and end: years.
-# total: the project's whole funding in US dollars (every institution's award); share: our share of it.
+# total: UIC's award in US dollars; share: Fabio Miranda's share of it (both as on fmiranda.me).
 - name: PRESAGE
   title: Prescient Response in Emergency Situations with SI-supported Group Engagement
   funder: NSF
   award: '2609250'
   start: 2026
   end: 2031
-  total: 4700000
+  total: 1575000
+  share: 787000
   url: https://sagecommons.evl.uic.edu/presage/
 - name: VIVES
   title: Visualizing Infrastructure for Vigorous Environmental Science in Chicago Public Schools
@@ -22,7 +23,7 @@
   award: '2411223'
   start: 2024
   end: 2029
-  total: 5000000
+  total: 1750000
   share: 1050000
   url: https://oscur.org/
 - name: CLEETS
@@ -31,7 +32,7 @@
   award: '2330565'
   start: 2023
   end: 2028
-  total: 4999937
+  total: 1181443
   share: 177216
   url: https://www.cleets-global-center.org/
 - name: DOCC
@@ -49,4 +50,5 @@
   share: 32000
 - title: Impact Measurement for At-Grade Crossings Analysis and Prioritization
   funder: IDOT
+  total: 263634
   share: 41000

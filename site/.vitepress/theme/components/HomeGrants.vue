@@ -22,7 +22,7 @@ import { data as grants } from '@data/grants.data'
               <a v-if="grant.awardUrl" :href="grant.awardUrl" target="_blank" rel="noopener">#{{ grant.award }}</a>
             </span>
             <span v-if="grant.years">{{ grant.years }}</span>
-            <span v-if="grant.total">Total funding: {{ grant.total }}</span>
+            <span v-if="grant.total">Total: {{ grant.total }}</span>
             <span v-if="grant.share">Share: {{ grant.share }}</span>
           </span>
         </li>

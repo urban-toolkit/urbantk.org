@@ -28,6 +28,9 @@ const CACHE = path.join(ROOT, '.cache/impact')
 const OUT = path.join(CACHE, 'metrics.json')
 const CLICKHOUSE = 'https://sql-clickhouse.clickhouse.com/'
 const TRIES = 3
+// A rate limit (HTTP 429) lasts longer than other hiccups: more tries, waits doubling from 5 s, or what Retry-After asks.
+const RATE_LIMIT_TRIES = 6
+const MAX_RETRY_AFTER_MS = 120 * 1000
 const MAX_BUFFER = 256 * 1024 * 1024
 
 // A paper's use cases are the parts of its section with one of these titles, minus parts like these.
@@ -42,8 +45,11 @@ async function tried(what, fn) {
     try {
       return await fn()
     } catch (error) {
-      if (attempt === TRIES || error.permanent) throw new Error(`${what}: ${error.message}`)
-      await new Promise((resolve) => setTimeout(resolve, 2000 * attempt))
+      if (attempt >= (error.rateLimited ? RATE_LIMIT_TRIES : TRIES) || error.permanent) throw new Error(`${what}: ${error.message}`)
+      const wait = error.rateLimited
+        ? Math.max(Math.min((error.retryAfter ?? 0) * 1000, MAX_RETRY_AFTER_MS), 5000 * 2 ** (attempt - 1))
+        : 2000 * attempt
+      await new Promise((resolve) => setTimeout(resolve, wait))
     }
   }
 }
@@ -56,6 +62,10 @@ async function get(url, headers = {}, { missingOk = false } = {}) {
     const error = new Error(`HTTP ${res.status} for ${url}${reply ? `: ${reply}` : ''}`)
     // Rate limits and server errors can pass; any other client error will not.
     error.permanent = res.status < 500 && res.status !== 429 && res.status !== 403
+    if (res.status === 429) {
+      error.rateLimited = true
+      error.retryAfter = Number(res.headers.get('retry-after')) || null
+    }
     throw error
   }
   return res

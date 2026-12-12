@@ -396,7 +396,7 @@ async function history(url) {
   return res ? await res.json() : []
 }
 
-// Papers from the award start on, by issue month; a preprint without a month is dated by its arXiv id.
+// Papers from the first counted month on, by issue month; a preprint without a month is dated by its arXiv id.
 function recentEprints(start) {
   const library = parse(fs.readFileSync(path.join(ROOT, 'site/data/papers.bib'), 'utf8'), {
     sentenceCase: false,
@@ -421,7 +421,7 @@ async function main() {
     throw new Error('GitHub answers these requests only with a token: set GITHUB_TOKEN, e.g. GITHUB_TOKEN="$(gh auth token)" npm run impact')
   }
   const config = yaml.load(fs.readFileSync(path.join(ROOT, 'site/data/impact.yaml'), 'utf8'))
-  const start = isoDay(new Date(config.award.start))
+  const start = isoDay(new Date(config.start))
   const collected = new Date()
   const yesterday = addDays(isoDay(collected), -1)
   const out = {

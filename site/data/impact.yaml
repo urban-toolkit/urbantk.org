@@ -2,11 +2,9 @@
 # cases are collected by `npm run impact` (scripts/impact/collect.mjs) on every deploy; this file says what to
 # count, and holds the rows only the team can report.
 
-# Year 1 starts on this day and every year runs twelve months. The page shows the finished years and the
-# current one "so far".
-award:
-  start: 2024-09-01
-  years: 5
+# Counting starts on this day. The page has a column for each calendar year from this one on, the current
+# one "so far".
+start: 2024-01-01
 
 # The npm organization that owns the packages below. A `*` in an npm name matches any run of characters
 # among its packages, and the deploy log warns about a package of it that no project counts, unless it is
@@ -85,19 +83,19 @@ instances:
   - https://dev.urbantk.org
 history: https://urbantk.org/impact/history.json
 
-# Rows reported by the team. Each item has a `date` or an award `year`; a year without items shows 0.
+# Rows reported by the team. Each item has a `date` or a calendar `year`; a year without items shows 0.
 deployments: []
 
 workshops:
   - name: Interdisciplinary transportation workshop
     detail: UIC with the University of Toronto and the Chicago Metropolitan Agency for Planning
-    year: 2
+    date: 2026-04-29
     attendance: 30
 
 hackathons:
   - name: Interdisciplinary transportation workshop
     detail: Hackathons on real-world transportation and urban data
-    year: 2
+    date: 2026-04-29
     attendance: 30
 
 tutorials:
@@ -108,24 +106,24 @@ tutorials:
 courses:
   - name: 'CS 424: Visualization & Visual Analytics'
     detail: UIC, Fall 2025, 61 students, with Curio
-    year: 2
+    year: 2025
   - name: 'CS 524: Big Data Visualization & Analytics'
     detail: UIC, Spring 2026, 22 students, with Curio
-    year: 2
+    year: 2026
 
 internships:
   - name: Curio for street-level data collection (SideSeeing)
     detail: Undergraduate intern, University of São Paulo
-    year: 2
+    year: 2026
   - name: Interaction provenance in Curio
     detail: PhD intern, Universidade Federal Fluminense
-    year: 2
+    year: 2026
   - name: Sidewalk Stewards evaluation
     detail: Master's intern, Federal University of Pernambuco
-    year: 2
+    year: 2026
   - name: Research visit
     detail: PhD intern, University of Birmingham
-    year: 2
+    year: 2026
   - name: Curio redevelopment and deployment
     detail: Three undergraduates, UIC Early Access to Paid Internships Program
-    year: 2
+    year: 2026

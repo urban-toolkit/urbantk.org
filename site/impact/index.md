@@ -9,6 +9,6 @@ import ImpactPage from '../.vitepress/theme/components/ImpactPage.vue'
 
 # Impact
 
-Adoption and outreach of the Urban Toolkit, by year. Each year runs from September to August. The numbers are collected again every time the site is published.
+Adoption and outreach of the Urban Toolkit, by year. Each year runs from January to December. The numbers are collected again every time the site is published.
 
 <ImpactPage />

@@ -145,22 +145,25 @@ interface Window {
   current: boolean
 }
 
-function windowsOf(award: ImpactConfig['award'], today: string): Window[] {
+// One window per calendar year, from the year of `start` to the current one. The first starts on `start`.
+function windowsOf(start: string, today: string): Window[] {
   const windows: Window[] = []
-  for (let k = 0; k < award.years; k++) {
-    const start = addMonths(award.start, 12 * k)
-    if (start > today) break
-    const end = addMonths(start, 12)
-    windows.push(today < end ? { start, end: addDays(today, 1), current: true } : { start, end, current: false })
+  const first = Number(start.slice(0, 4))
+  for (let year = first; year <= Number(today.slice(0, 4)); year++) {
+    const from = year === first ? start : `${year}-01-01`
+    const end = `${year + 1}-01-01`
+    windows.push(today < end ? { start: from, end: addDays(today, 1), current: true } : { start: from, end, current: false })
   }
   return windows
 }
 
+const yearOfWindow = (w: Window) => Number(w.start.slice(0, 4))
+
+// A column is labelled with its year, so its period gives only months, and days for the current year.
 function periodOf(w: Window): string {
-  const [sy, sm, sd] = w.start.split('-').map(Number)
-  const [ey, em, ed] = addDays(w.end, -1).split('-').map(Number)
-  if (!w.current) return `${SHORT[sm - 1]} ${sy} to ${SHORT[em - 1]} ${ey}`
-  return sy === ey ? `${SHORT[sm - 1]} ${sd} to ${SHORT[em - 1]} ${ed}, ${ey}` : `${SHORT[sm - 1]} ${sd}, ${sy} to ${SHORT[em - 1]} ${ed}, ${ey}`
+  const [, sm, sd] = w.start.split('-').map(Number)
+  const [, em, ed] = addDays(w.end, -1).split('-').map(Number)
+  return w.current ? `${SHORT[sm - 1]} ${sd} to ${SHORT[em - 1]} ${ed}` : `${SHORT[sm - 1]} to ${SHORT[em - 1]}`
 }
 
 function readConfig(): ImpactConfig {
@@ -286,7 +289,7 @@ export function loadImpact(): Impact {
   const config = readConfig()
   const metrics = readMetrics()
   const today = metrics.collected.slice(0, 10)
-  const windows = windowsOf(config.award, today)
+  const windows = windowsOf(config.start, today)
   const papers = loadPapers()
   const projects = new Map(loadProjects().map((p) => [p.slug, p]))
   for (const p of config.projects) {
@@ -354,9 +357,9 @@ export function loadImpact(): Impact {
       )
     : { id: 'stars', label: starLabel, values: windows.map(() => null), projects: [], items: null }
 
-  // Rows that count items: every item falls in the year of its date or its award year.
+  // Rows that count items: every item falls in the year of its date, or in its `year`.
   const yearOf = (item: { date?: string | null; year?: number }): number => {
-    if (item.year) return item.year - 1
+    if (item.year) return windows.findIndex((w) => yearOfWindow(w) === item.year)
     return windows.findIndex((w) => item.date! >= w.start && item.date! < w.end)
   }
   const bucket = (items: (ImpactItem & { date?: string | null; year?: number })[]): ImpactItem[][] => {
@@ -582,7 +585,7 @@ export function loadImpact(): Impact {
   return {
     updated: `${updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}, ${updated.toISOString().slice(11, 16)} UTC`,
     method,
-    years: windows.map((w, i) => ({ label: `Y${i + 1}${w.current ? ' (so far)' : ''}`, period: periodOf(w), current: w.current })),
+    years: windows.map((w) => ({ label: `${yearOfWindow(w)}${w.current ? ' (so far)' : ''}`, period: periodOf(w), current: w.current })),
     groups,
     notes: [
       {

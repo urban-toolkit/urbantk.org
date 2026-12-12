@@ -160,21 +160,16 @@ const reported = z
     detail: z.string().optional(),
     url: z.string().optional(),
     date: day.optional(),
-    year: z.number().int().positive().optional(),
+    year: z.number().int().min(2000, 'expected a calendar year').optional(),
     attendance: z.number().int().nonnegative().optional(),
   })
   .strict()
-  .refine((item) => item.date || item.year, 'an item needs a date or an award year')
+  .refine((item) => item.date || item.year, 'an item needs a date or a year')
 
 // site/data/impact.yaml: what /impact/ counts, and the rows only the team can report.
 export const impactSchema = z
   .object({
-    award: z
-      .object({
-        start: day.refine((d) => d.endsWith('-01'), 'the award must start on the first of a month'),
-        years: z.number().int().positive(),
-      })
-      .strict(),
+    start: day.refine((d) => d.endsWith('-01'), 'counting must start on the first of a month'),
     npmOrg: z.string().optional(),
     npmSkip: z.array(z.string()).default([]),
     projects: z.array(

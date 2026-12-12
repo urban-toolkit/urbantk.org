@@ -10,7 +10,7 @@ withDefaults(
 </script>
 
 <template>
-  <span class="utk-logo" :class="`utk-logo--${size}`">
+  <span class="utk-logo" :class="[`utk-logo--${size}`, { 'utk-logo--duo': project.logo && project.logoOnDark }]">
     <template v-if="project.logo">
       <img :src="withBase(project.logo)" alt="" :class="{ 'utk-logo-light': project.logoOnDark }" />
       <img v-if="project.logoOnDark" :src="withBase(project.logoOnDark)" alt="" class="utk-logo-dark" />
@@ -82,5 +82,10 @@ withDefaults(
 
 .dark .utk-logo-dark {
   display: block;
+}
+
+/* A logo drawn for dark backgrounds gets a dark tile in dark mode, not the white one. */
+.dark .utk-logo--duo {
+  background: var(--vp-c-bg-soft);
 }
 </style>

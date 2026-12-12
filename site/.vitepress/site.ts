@@ -33,6 +33,7 @@ export const SITE = {
           { id: '2320261', url: 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2320261' },
           { id: '2330565', url: 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2330565' },
           { id: '2411223', url: 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2411223' },
+          { id: '2609250', url: 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2609250' },
         ],
       },
       {

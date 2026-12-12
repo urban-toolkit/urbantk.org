@@ -127,7 +127,7 @@ npm run dev
 - `curio.demos`: the Curio examples that show a feature rather than an urban analysis.
 - `curio.inPapers`: the Curio examples that reproduce a use case one of the papers presents; they count once, as the paper's. The Data Catalog datasets and data files they read count as curated datasets, except boundaries, test samples and OpenStreetMap extracts. A project page's `data` link counts as a curated dataset in the year of its paper.
 - `instances`: Curio's hosted apps, whose public monitor API gives the registered accounts behind "Users at large". Each deploy adds the day's counts to `/impact/history.json`, so a finished year keeps its last count.
-- `deployments`, `workshops`, `hackathons`, `tutorials`, `courses`, `internships`: the rows the team reports. Each item has a `date` or an award `year`; a year without items shows 0.
+- `workshops`, `hackathons`, `tutorials`, `courses`, `internships`: the rows the team reports. Each item has a `date` or a calendar `year`; a year without items shows 0.
 
 A paper's use cases are the parts of its usage-scenario or case-study section in its arXiv HTML version.
 

@@ -84,8 +84,6 @@ instances:
 history: https://urbantk.org/impact/history.json
 
 # Rows reported by the team. Each item has a `date` or a calendar `year`; a year without items shows 0.
-deployments: []
-
 workshops:
   - name: Interdisciplinary transportation workshop
     detail: UIC with the University of Toronto and the Chicago Metropolitan Agency for Planning

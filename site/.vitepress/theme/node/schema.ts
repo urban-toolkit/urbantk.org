@@ -195,7 +195,6 @@ export const impactSchema = z
       .strict(),
     instances: z.array(z.string().url()).default([]),
     history: z.string().url(),
-    deployments: z.array(reported).default([]),
     workshops: z.array(reported).default([]),
     hackathons: z.array(reported).default([]),
     tutorials: z.array(reported).default([]),

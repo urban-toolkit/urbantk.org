@@ -4,9 +4,9 @@ import { withBase } from 'vitepress'
 import { data as impact } from '@data/impact.data'
 import Icon from './Icon.vue'
 
-// The metrics table, and under "What is counted" one numbered entry per row: how the row is computed, its
-// sources and the items it counted. Each row links to its entry, like a footnote. The software rows open
-// onto one row per project.
+// The metrics table, and under "What is counted" one numbered entry per row: its sources and, for most rows,
+// the items it counted. Each row links to its entry, like a footnote. The software rows open onto one row per
+// project.
 const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 const open = ref<string[]>([])
 
@@ -86,7 +86,6 @@ const external = (url: string) => /^https?:/.test(url)
     <h2>What is counted</h2>
     <section v-for="row in rows" :id="`counted-${row.id}`" :key="row.id" class="utk-impact-items">
       <h3><span class="utk-impact-number">[{{ number.get(row.id) }}]</span> {{ row.label }}</h3>
-      <p class="utk-impact-how">{{ row.how }}</p>
       <p v-if="row.sources?.length" class="utk-impact-sources">
         Sources:
         <template v-for="(source, k) in row.sources" :key="source.url"
@@ -108,17 +107,6 @@ const external = (url: string) => /^https?:/.test(url)
         </template>
       </template>
     </section>
-
-    <h2>Notes</h2>
-    <ul class="utk-impact-notes">
-      <li v-for="note in impact.notes" :key="note.label">
-        <strong>{{ note.label }}.</strong> {{ note.text }}
-        <template v-for="(link, k) in note.links" :key="link.url"
-          ><a :href="link.url" target="_blank" rel="noopener">{{ link.label }}</a
-          ><template v-if="k < note.links.length - 1">, </template></template
-        >
-      </li>
-    </ul>
   </div>
 </template>
 
@@ -264,10 +252,6 @@ tbody th[scope='row'] {
   color: var(--vp-c-text-2);
 }
 
-.utk-impact-notes li {
-  margin: 10px 0;
-}
-
 .utk-impact-ref {
   margin-left: 6px;
   font-size: 0.8rem;
@@ -287,10 +271,6 @@ tbody th[scope='row'] {
 
 .utk-impact-number {
   color: var(--vp-c-brand-1);
-}
-
-.utk-impact-how {
-  margin: 4px 0;
 }
 
 .utk-impact-sources {

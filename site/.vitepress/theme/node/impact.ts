@@ -88,8 +88,7 @@ export interface ImpactRow {
   items: ImpactItem[][] | null
   // Shown under a value: the events an attendance figure comes from.
   captions?: (string | null)[]
-  // How the row is computed and where its numbers come from.
-  how?: string
+  // Where its numbers come from.
   sources?: ImpactLink[]
 }
 
@@ -104,7 +103,6 @@ export interface Impact {
   method: ImpactLink[]
   years: ImpactYear[]
   groups: ImpactGroup[]
-  notes: { label: string; text: string; links: ImpactLink[] }[]
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -491,13 +489,9 @@ export function loadImpact(): Impact {
     }),
   }
 
-  const internalNames = config.internal.map((i) => i.name)
-  const listOf = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0])
-  const pypiNames = withPackages.flatMap((p) => p.pypi)
-  const npmCount = withPackages.reduce((n, p) => n + npmOf(p).length, 0)
   const updated = new Date(metrics.collected)
 
-  // Where each number comes from, listed under "How the numbers are collected" and in the spreadsheet.
+  // Where each number comes from, listed in the row's entry under "What is counted" and in the spreadsheet.
   const siteRepo = `${SITE.github}/urbantk.org/blob/main`
   const curioRepo = `https://github.com/${config.curio.repo}`
   const links: Record<string, ImpactLink[]> = {
@@ -521,7 +515,7 @@ export function loadImpact(): Impact {
     ],
     'use-cases': [
       { label: "Curio's example gallery", url: `${curioRepo}/blob/main/docs/README.md#examples` },
-      { label: 'Papers, read from their HTML versions on arXiv', url: `${SITE.hostname}/papers/` },
+      { label: 'Papers', url: `${SITE.hostname}/papers/` },
     ],
     publications: [{ label: 'Papers', url: `${SITE.hostname}/papers/` }],
     reported: [{ label: "The team's figures, in impact.yaml", url: `${siteRepo}/site/data/impact.yaml` }],
@@ -542,44 +536,24 @@ export function loadImpact(): Impact {
 
   const groups: ImpactGroup[] = [
     { label: 'CI Software Ecosystem', rows: [contributorRow, monthlyRow, starRow] },
-    {
-      label: 'Cloud Environment',
-      rows: [users, counted('deployments', 'External cloud deployments', bucket(reportedItems(config.deployments)))],
-    },
+    { label: 'Cloud Environment', rows: [users] },
     { label: 'Urban Data', rows: [counted('datasets', 'Curated datasets', datasets)] },
     {
       label: 'Community metrics',
       rows: [
         attendance('hackathons', 'Hackathon attendance (per hackathon)'),
         attendance('workshops', 'Workshop attendance (per workshop)'),
-        counted('use-cases', 'Use cases', useCases),
+        // Use cases and publications are counted, not listed: their sources list them.
+        { ...counted('use-cases', 'Use cases', useCases), items: null },
         counted('internships', 'Internship projects', bucket(reportedItems(config.internships))),
         counted('tutorials', 'Tutorials', bucket(reportedItems(config.tutorials))),
         counted('courses', 'Courses', bucket(reportedItems(config.courses))),
       ],
     },
-    // Publications are counted, not listed: the Papers page, the row's source, lists them.
     { label: 'Scientific Impact', rows: [{ ...counted('publications', 'Publications', publications), items: null }] },
   ]
-  // How each row is computed, shown with its sources in the row's entry under "What is counted".
-  const how: Record<string, string> = {
-    contributors: `People with at least one commit that year, on any branch, to the ${config.projects.length} repositories listed under the row. They are external when no commit email, team listing or GitHub profile places them at ${listOf(internalNames)}. Bots are not counted.`,
-    'downloads-month': `PyPI downloads of ${listOf(pypiNames)}, from ClickHouse's public PyPI dataset, and npm downloads of the ${npmCount} Autark packages. The average per month divides a year's downloads by its months, counting the elapsed days of a partial month.`,
-    stars: `All the stars the ${config.projects.length} repositories had at the end of the year, by the dates GitHub gives them.`,
-    users: `Accounts registered on Curio's hosted instances (${listOf(config.instances.map((base) => new URL(base).host))}), without the shared guest account, as each instance's public monitor reports them. A year shows the last count taken in it.`,
-    datasets:
-      "Data the team created or curated for its papers, not data downloaded as is: the data releases linked from the project pages, in the year of their paper, and the Data Catalog datasets and data files read by the Curio examples that reproduce a paper's use case, in the year they were added to Curio. Boundaries, samples and OpenStreetMap extracts are not counted.",
-    'use-cases':
-      "The urban use cases in the usage-scenario or case-study sections of the papers, in the year of the paper, and the examples in Curio's gallery that are neither feature demos nor one of those use cases, in the year their walkthrough was added.",
-    publications: 'Papers on the Papers page, in the year of their issue. Preprints are not counted.',
-    hackathons: 'Reported by the team. Attendance is the mean per hackathon.',
-    workshops: 'Reported by the team. Attendance is the mean per workshop.',
-  }
   for (const group of groups) {
-    for (const row of group.rows) {
-      row.sources = links[sourceOf[row.id] ?? 'reported']
-      row.how = how[row.id] ?? 'Reported by the team.'
-    }
+    for (const row of group.rows) row.sources = links[sourceOf[row.id] ?? 'reported']
   }
 
   return {
@@ -587,17 +561,5 @@ export function loadImpact(): Impact {
     method,
     years: windows.map((w) => ({ label: `${yearOfWindow(w)}${w.current ? ' (so far)' : ''}`, period: periodOf(w), current: w.current })),
     groups,
-    notes: [
-      {
-        label: 'Years',
-        text: 'Each column counts its year on its own, except GitHub stars and users at large, which are the totals at the end of the year. The current year runs to the last update.',
-        links: [],
-      },
-      {
-        label: 'Code',
-        text: 'Every deploy of the site collects and computes all of these numbers again with these two files.',
-        links: method,
-      },
-    ],
   }
 }

@@ -26,6 +26,4 @@ hero:
 
 <HomeNews />
 
-<HomeGrants />
-
 <ProjectGrid />

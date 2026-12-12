@@ -131,27 +131,6 @@ export const newsSchema = z
   })
   .strict()
 
-const year = z.number().int().min(1900).max(2100)
-
-// site/data/grants.yaml: the funded projects on the home page, in the order listed.
-export const grantsSchema = z.array(
-  z
-    .object({
-      name: z.string().optional(),
-      title: z.string(),
-      funder: z.string(),
-      award: z.string().regex(/^\d+$/, 'expected an NSF award number').optional(),
-      start: year.optional(),
-      end: year.optional(),
-      total: z.number().int().positive().optional(),
-      share: z.number().int().positive().optional(),
-      url: z.string().url().optional(),
-    })
-    .strict()
-    .refine((g) => !g.end || (g.start !== undefined && g.start <= g.end), 'end needs a start no later than it')
-    .refine((g) => !g.total || !g.share || g.share <= g.total, 'share is more than total'),
-)
-
 const day = z.coerce.date().transform((d) => d.toISOString().slice(0, 10))
 
 const reported = z

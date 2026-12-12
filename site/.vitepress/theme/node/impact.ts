@@ -555,7 +555,8 @@ export function loadImpact(): Impact {
         counted('courses', 'Courses', bucket(reportedItems(config.courses))),
       ],
     },
-    { label: 'Scientific Impact', rows: [counted('publications', 'Publications', publications)] },
+    // Publications are counted, not listed: the Papers page, the row's source, lists them.
+    { label: 'Scientific Impact', rows: [{ ...counted('publications', 'Publications', publications), items: null }] },
   ]
   // How each row is computed, shown with its sources in the row's entry under "What is counted".
   const how: Record<string, string> = {

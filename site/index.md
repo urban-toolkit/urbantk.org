@@ -7,7 +7,7 @@ hero:
   text: A suite of tools for urban visual analytics
   tagline: A growing ecosystem of open-source tools, frameworks, knowledge bases, and methods designed to simplify and accelerate urban data visualization and analysis. It enables researchers, experts, and developers to explore complex urban phenomena through high-level visual grammars, map-centric interactions, and curated datasets.
   actions:
-    - theme: brand
+    - theme: alt
       text: Explore projects
       link: "#projects"
     - theme: alt
